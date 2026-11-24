@@ -39,7 +39,7 @@ def load_metro_data():
                 num_line = split_line[1][:-1]
 
                 last_part = split_line[2].split(" ")
-                terminus = bool(last_part[0])
+                terminus = last_part[0] == "True"
 
                 # The connection can have space
                 connection = 0
@@ -64,6 +64,6 @@ def load_stations_data():
             split_line = line.split(";")
             x = int(split_line[0])
             y = int(split_line[1])
-            station_name = split_line[2].replace("@", " ")
+            station_name = split_line[2].strip().replace("@", " ")
             stations.append(Station(x, y, station_name))
     return stations

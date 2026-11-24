@@ -91,3 +91,16 @@ def dijkstra_between_stations(graph: Graph, starting_name: str, ending_name: str
                     best_path = path
 
     return best_time, best_path
+
+def find_direction(previous_node: Node, node: Node) -> str:
+    visited: set[Node] = {previous_node}
+    while not node.terminus:
+        visited.add(node)
+        next_node = None
+        for neighbor in node.neighbors:
+            if neighbor.num_line == node.num_line and neighbor not in visited:
+                next_node = neighbor
+        if next_node is None:
+            break
+        node = next_node
+    return node.name

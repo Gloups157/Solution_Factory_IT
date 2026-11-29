@@ -1,8 +1,13 @@
 from models.graph import Graph
 from algos.data_loader import *
 from algos.algos import depth_first_search, kruskal, dijkstra_between_nodes, dijkstra_between_stations
+from algos.data_loader_v2_v3 import load_metro_routes
 
 def main():
+    print(load_metro_routes())
+
+    print("----------------------")
+
     nodes, edges = load_metro_data()
     stations = load_stations_data()
 

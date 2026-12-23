@@ -7,6 +7,30 @@ Auteur : Youssef Ait El Mahjoub
 
 ------------------------------------------
 
+## Démarrer l'application web
+
+Prérequis : Python 3.10 ou plus récent. Sous Windows, double-cliquez sur `run_app.bat` ou lancez-le depuis PowerShell :
+
+```cmd
+run_app.bat
+```
+
+Le script crée `.venv` si nécessaire, installe les dépendances, puis démarre Flask en mode développement. Ouvrez <http://127.0.0.1:5000> dans votre navigateur. Arrêtez le serveur avec `Ctrl+C`.
+
+Pour démarrer manuellement depuis la racine du dépôt :
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m flask --app vue.pages run
+```
+
+Le mode `--debug` recharge automatiquement l'application pendant le développement. Il peut être omis pour un lancement normal.
+
+La Version 2 nécessite les fichiers GTFS (`routes.txt`, `trips.txt`, `stops.txt` et `stop_times.txt`) dans `Version2_Version3`. Ces fichiers de données ne sont pas inclus par défaut.
+
+------------------------------------------
+
 ## 🔴 Version 1
 ------------------------------------------
 

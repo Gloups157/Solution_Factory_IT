@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from typing import List
 
 # A node is a station on a given line
